@@ -13,8 +13,16 @@ DEBUG = {{ django_combined.debug }}
 {% if django_combined.debug %}
 INTERNAL_IPS = ['127.0.0.1']
 
-EMAIL_BACKEND = 'django.core.mail.backends.console.EmailBackend'
 AUTH_PASSWORD_VALIDATORS = []
+{% else %}
+MAILERS = {
+    'default': {
+        'BACKEND': 'django.core.mail.backends.smtp.EmailBackend',
+        'OPTIONS': {
+            'host': 'localhost',
+        },
+    },
+}
 {% endif %}
 
 # Security
