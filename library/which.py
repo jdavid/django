@@ -1,16 +1,17 @@
 #!/usr/bin/python
 
 from pathlib import Path
+
 from ansible.module_utils.basic import AnsibleModule
 
 
 def main():
     module = AnsibleModule(
-        argument_spec = dict(
-            base=dict(),
-            name=dict(required=True),
-            dest=dict(),
-        )
+        argument_spec = {
+            'base': {},
+            'name': {'required': True},
+            'dest': {},
+        }
     )
 
     base = module.params['base']
@@ -24,7 +25,7 @@ def main():
         out = str(Path(base) / name)
     else:
         # Call which
-        rc, out, err = module.run_command(['which', name])
+        _rc, out, _err = module.run_command(['which', name])
         out = out.strip()
 
     # Ok

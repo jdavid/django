@@ -1,15 +1,16 @@
 #!/usr/bin/python
 
 from pathlib import Path
+
 from ansible.module_utils.basic import AnsibleModule
 
 
 def main():
     module = AnsibleModule(
-        argument_spec = dict(
-            base=dict(),
-            path=dict(required=True),
-        )
+        argument_spec = {
+            'base': {},
+            'path': {'required': True},
+        }
     )
 
     base = module.params['base']
