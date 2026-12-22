@@ -38,7 +38,7 @@
     name: pip
     state: latest
     virtualenv: "{{ dir_venv }}"
-    virtualenv_command: "{{ python_sys + ' -m venv' }}"
+    virtualenv_command: "{{ ansible_facts.python_sys + ' -m venv' }}"
   when: virtualenv|bool
 
 - name: "Update path to pip"
@@ -52,7 +52,7 @@
     chdir: "{{ django_root }}"
     name: pip
     state: latest
-    executable: "{{ pip }}"
+    executable: "{{ ansible_facts.pip }}"
   when: not virtualenv
 
 # Install requirements
@@ -71,6 +71,6 @@
   ansible.builtin.pip:
     chdir: "{{ django_root }}"
     requirements: "{{ dir_etc }}/requirements.txt"
-    executable: "{{ pip }}"
+    executable: "{{ ansible_facts.pip }}"
     state: latest
     extra_args: "--upgrade-strategy eager"

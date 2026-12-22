@@ -10,7 +10,7 @@ application, and optionally configures nginx, supervisor, PostgreSQL, Celery,
 Certbot (Let's Encrypt), and Monit.
 
 Author: J. David Ibáñez  
-Minimum Ansible version: 2.1
+Minimum Ansible version: 2.5
 
 ## Technology stack
 

@@ -57,7 +57,7 @@ django_project    : "project"
 cache             :
   backend         : "default"
 
-domains           : ["{{ ansible_default_ipv4.address }}.nip.io", '.localhost', '127.0.0.1', '[::1]']
+domains           : ["{{ ansible_facts.default_ipv4.address }}.nip.io", '.localhost', '127.0.0.1', '[::1]']
 redirects         : {}
 
 django_pull       : false

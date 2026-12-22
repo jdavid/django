@@ -11,7 +11,8 @@ def main():
             'base': {},
             'name': {'required': True},
             'dest': {},
-        }
+        },
+        supports_check_mode = True,
     )
 
     base = module.params['base']

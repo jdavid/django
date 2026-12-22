@@ -10,7 +10,8 @@ def main():
         argument_spec = {
             'base': {},
             'path': {'required': True},
-        }
+        },
+        supports_check_mode = True,
     )
 
     base = module.params['base']

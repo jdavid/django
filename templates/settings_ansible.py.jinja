@@ -68,7 +68,7 @@ def insert(items, name, before=None, after=None):
     i = items.index(before) if before else items.index(after) + 1
     items.insert(i, name)
 
-{% for mod in mods_settings %}
+{% for mod in ansible_facts.mods_settings %}
 # {{ mod }}/settings.py
 {{ lookup('template', '../' + mod + '/settings.py') }}
 {% endfor %}

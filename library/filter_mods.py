@@ -12,7 +12,8 @@ def main():
             'dirs': {'type': list, 'required': True},
             'name': {'type': str, 'required': True},
             'dest': {'type': str, 'required': True},
-        }
+        },
+        supports_check_mode = True,
     )
 
     base = module.params['base']

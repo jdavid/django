@@ -6,7 +6,7 @@
 
 urlpatterns = []
 
-{% for mod in mods_urls %}
+{% for mod in ansible_facts.mods_urls %}
 from {{ mod|replace("/", ".") }}.urls import urlpatterns as mod_patterns
 urlpatterns += mod_patterns
 {% endfor %}
